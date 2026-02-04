@@ -1,133 +1,187 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transform & Transition – Tous les cas</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Transform & Transition – Réparé</title>
 <style>
-body {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-  min-height: 100vh;
-  align-items: center;
-  background-color: #1a1a1a;
-  font-family: Arial, sans-serif;
-}
+  :root {
+    --box-size: 100px;
+    --gap: 20px;
+  }
 
-/* ---------------- Box commune ---------------- */
-.box {
-  width: 100px;
-  height: 100px;
-  background-color: #c084fc;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-weight: bold;
-  border-radius: 10px;
-  cursor: pointer;
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+    align-items: center;
+    background: #1a1a1a;
+    font-family: Arial, sans-serif;
+  }
 
-  /* transition commun */
-  transition: all 2s ease; /* tous les changements (transform, background, etc) prennent 2s */
-}
+  /* ---------------- Box commune ---------------- */
+  .box {
+    width: var(--box-size);
+    height: var(--box-size);
+    background-color: #c084fc;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
 
-/* =====================================================
-   Hover → tous les transforms possibles
-===================================================== */
+    /* hover transforms should only affect transform on .box */
+    transition: transform 0.45s cubic-bezier(.2,.9,.2,1), background-color .35s, box-shadow .35s;
 
-/* 1️⃣ Translation sur X */
-.box.translateX:hover {
-  transform: translateX(100px);
-}
+    /* fade-in (opacity only) applied to all boxes */
+    opacity: 0;
+    animation: fadeInOpacity 1.2s forwards;
+  }
 
-/* 2️⃣ Rotation 2D */
-.box.rotate:hover {
-  transform: rotate(360deg);
-}
+  /* content wrapper (text) — stays above fill bar */
+  .box .content {
+    position: relative;
+    z-index: 2;
+    pointer-events: none; /* allow clicking the box while inner animates */
+  }
 
-/* 3️⃣ Rotation 3D X */
-.box.rotateX:hover {
-  transform: rotateX(360deg);
-}
+  /* =====================================================
+     Hover → transforms appliqués au parent .box (OK)
+  ====================================================== */
+  .box.translateX:hover { transform: translateX(100px); }
+  .box.rotate:hover    { transform: rotate(360deg); }
+  .box.rotateX:hover   { transform: rotateX(360deg); }
+  .box.rotateY:hover   { transform: rotateY(360deg); }
+  .box.scaleX:hover    { transform: scaleX(1.5); }
+  .box.scale:hover     { transform: scale(1.3); }
+  .box.scaleY:hover    { transform: scaleY(1.8); }
+  .box.skewX:hover     { transform: skewX(20deg); }
+  .box.skewY:hover     { transform: skewY(20deg); }
+  .box.skew:hover      { transform: skew(15deg,10deg); }
+  .box.complex:hover   { transform: translate(30px,20px) scale(1.4) rotate(45deg) skew(10deg,5deg); }
+  .box.effect:hover {
+    transform: translateY(-20px) scale(1.08);
+    background-color: #facc15;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.45);
+  }
 
-/* 4️⃣ Rotation 3D Y */
-.box.rotateY:hover {
-  transform: rotateY(360deg);
-}
+  /* =====================================================
+     Keyframes (ne touchent pas transform du parent)
+  ====================================================== */
+  @keyframes fadeInOpacity {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
 
-/* 5️⃣ Scale X */
-.box.scaleX:hover {
-  transform: scaleX(1.5);
-}
+  /* bounce animation placed on an inner element (does NOT block .box hover) */
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-18px); }
+  }
 
-/* 6️⃣ Scale général */
-.box.scale:hover {
-  transform: scale(1.3);
-}
+  /* fill animation acts on inner fill bar (width) */
+  @keyframes fillWidth {
+    0%   { width: 0%; }
+    50%  { width: 50%; }
+    100% { width: 100%; }
+  }
 
-/* 7️⃣ Scale Y */
-.box.scaleY:hover {
-  transform: scaleY(1.8);
-}
+  /* =====================================================
+     Fade-in delay (cascade depuis le centre)
+     (on utilise toujours nth-child sur les .box)
+  ====================================================== */
+  /* centre ≈ 7 & 8 with this layout */
+  body .box:nth-child(7)  { animation-delay: 0s; }
+  body .box:nth-child(8)  { animation-delay: 0.05s; }
+  body .box:nth-child(6)  { animation-delay: 0.05s; }
+  body .box:nth-child(11) { animation-delay: 0.15s; }
+  body .box:nth-child(12) { animation-delay: 0.15s; }
+  body .box:nth-child(3)  { animation-delay: 0.25s; }
+  body .box:nth-child(4)  { animation-delay: 0.25s; }
+  body .box:nth-child(9)  { animation-delay: 0.25s; }
+  body .box:nth-child(10) { animation-delay: 0.25s; }
+  body .box:nth-child(1)  { animation-delay: 0.35s; }
+  body .box:nth-child(2)  { animation-delay: 0.35s; }
+  body .box:nth-child(5)  { animation-delay: 0.35s; }
+  body .box:nth-child(13) { animation-delay: 0.45s; }
+  body .box:nth-child(14) { animation-delay: 0.45s; }
 
-/* 8️⃣ Skew X */
-.box.skewX:hover {
-  transform: skewX(20deg);
-}
+  /* =====================================================
+     Animations spécifiques déplacées sur des enfants
+  ====================================================== */
 
-/* 9️⃣ Skew Y */
-.box.skewY:hover {
-  transform: skewY(20deg);
-}
+  /* .animate uses an inner element for bouncing */
+  .box.animate .inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    animation: bounce 1s ease-in-out infinite;
+    will-change: transform;
+  }
 
-/* 🔟 Skew général */
-.box.skew:hover {
-  transform: skew(15deg, 10deg);
-}
+  /* .fill uses a fill-bar inside the box, anchored to the right */
+  .box.fill {
+    background-color: #111; /* base background so fill is visible */
+  }
+  .box.fill .fill-inner {
+    position: absolute;
+    top: 0;
+    right: 0;               /* fill from right → left */
+    bottom: 0;
+    width: 0%;
+    height: 100%;
+    background-color: green;
+    z-index: 1;
+    animation: fillWidth 3s forwards;
+    will-change: width;
+  }
+  .box.fill .content {
+    z-index: 2; /* above the green bar */
+    color: white;
+  }
 
-/* 1️⃣1️⃣ Translate + Scale + Rotate + Skew ensemble */
-.box.complex:hover {
-  transform: translate(30px, 20px) scale(1.4) rotate(45deg) skew(10deg, 5deg);
-}
+  /* for boxes without inner animations, create .inner for consistent layout */
+  .box .inner { position: absolute; inset: 0; display:flex; align-items:center; justify-content:center; z-index:2; pointer-events:none; }
 
-/* 1️⃣2️⃣ Ajouter couleur + box-shadow avec transition */
-.box.effect:hover {
-  transform: translateY(-20px) scale(1.2);
-  background-color: #facc15;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
-}
-
-/* =====================================================
-   Exemple Keyframes
-===================================================== */
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-30px); }
-}
-
-.box.animate {
-  animation: bounce 1s ease-in-out infinite;
-}
+  /* ensure hover transitions still feel snappy */
+  .box { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 
 </style>
 </head>
 <body>
 
-<div class="box translateX">X</div>
-<div class="box rotate">2D</div>
-<div class="box rotateX">X3D</div>
-<div class="box rotateY">Y3D</div>
-<div class="box scaleX">SX</div>
-<div class="box scale">S</div>
-<div class="box scaleY">SY</div>
-<div class="box skewX">SkX</div>
-<div class="box skewY">SkY</div>
-<div class="box skew">Sk</div>
-<div class="box complex">All</div>
-<div class="box effect">Effect</div>
-<div class="box animate">Bounce</div>
+  <div class="box translateX"><div class="content">X</div></div>
+  <div class="box rotate"><div class="content">2D</div></div>
+  <div class="box rotateX"><div class="content">X3D</div></div>
+  <div class="box rotateY"><div class="content">Y3D</div></div>
+  <div class="box scaleX"><div class="content">SX</div></div>
+  <div class="box scale"><div class="content">S</div></div>
+  <div class="box scaleY"><div class="content">SY</div></div>
+  <div class="box skewX"><div class="content">SkX</div></div>
+  <div class="box skewY"><div class="content">SkY</div></div>
+  <div class="box skew"><div class="content">Sk</div></div>
+  <div class="box complex"><div class="content">All</div></div>
+  <div class="box effect"><div class="content">Effect</div></div>
+
+  <!-- animate: bounce runs on .inner, not on .box, so hover on .box still works -->
+  <div class="box animate">
+    <div class="inner"><div class="content">Bounce</div></div>
+  </div>
+
+  <!-- fill: fill-inner animates width; text is above it -->
+  <div class="box fill">
+    <div class="fill-inner"></div>
+    <div class="content">Fill</div>
+  </div>
 
 </body>
 </html>

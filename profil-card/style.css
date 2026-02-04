@@ -97,10 +97,8 @@ a {
     justify-content: center;
     align-items: center;
     color: #fff;
-    transition: transform 0.3s;
 }
 
-.icon:hover { transform: scale(1.1); }
 
 .facebook { background: #3b5998; }
 .twitter { background: #1da1f2; }
@@ -163,11 +161,8 @@ a {
 }
 
 .fill {  
-
-    
     height: 100%;
     background: #4070F4;
-    animation: grow 1.5s ease forwards;
 }
 
 .html { width: 90%; }
@@ -175,6 +170,3 @@ a {
 .react { width: 75%; }
 .ui { width: 80%; }
 
-@keyframes grow {
-    from { width: 0; }
-}

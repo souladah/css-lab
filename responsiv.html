@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Responsive Design – شرح بالدارجة</title>
+<title>Design Responsive – Explication en français</title>
 
 <style>
 /* =====================================================
-   BASE ديال العناصر
+   BASE DES ÉLÉMENTS
 ===================================================== */
 body {
   margin: 0;
@@ -22,66 +22,67 @@ header, footer {
 }
 
 .container {
-  display: flex;           /* العناصر فصف واحد بشكل افتراضي */
-  flex-wrap: wrap;         /* باش العناصر يجيو سطر جديد ملي مكاينش البلاصة */
-  gap: 10px;
+  display: flex;           /* Les éléments sont alignés sur une seule ligne par défaut */
+  flex-wrap: wrap;         /* Si pas assez de place, les éléments passent à la ligne */
+  gap: 10px;               /* Espace entre les éléments */
   padding: 10px;
 }
 
 .box {
-  flex: 1 1 200px;         /* grow shrink basis → كيتغير حسب الشاشة */
+  flex: 1 1 200px;         /* flex-grow, flex-shrink, flex-basis → s’adapte à la taille de l’écran */
   background-color: #f59e0b;
   color: white;
   height: 150px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex;           /* Pour centrer le contenu verticalement et horizontalement */
+  align-items: center;     /* Centrage vertical */
+  justify-content: center; /* Centrage horizontal */
   font-size: 20px;
+  border-radius: 8px;
 }
 
 /* =====================================================
    MEDIA QUERIES
-   تغييرات حسب حجم الشاشة
+   Adaptation selon la taille de l’écran
 ===================================================== */
 
 /* -----------------------------------------------------
-   الشاشة صغيرة (Mobile) ≤ 600px
+   Petit écran (Mobile) ≤ 600px
 ----------------------------------------------------- */
 @media screen and (max-width: 600px) {
   .container {
-    flex-direction: column;   /* العناصر كل وحدة تحت الأخرى */
+    flex-direction: column;   /* Les éléments s’empilent verticalement */
   }
 
   header, footer {
-    font-size: 18px;          /* نص أصغر */
+    font-size: 18px;          /* Texte plus petit */
     padding: 15px;
   }
 }
 
 /* -----------------------------------------------------
-   الشاشة متوسطة (Tablet) 601px - 900px
+   Écran moyen (Tablette) 601px - 900px
 ----------------------------------------------------- */
 @media screen and (min-width: 601px) and (max-width: 900px) {
   .container {
-    flex-direction: row;      /* العناصر فصف واحد */
-    flex-wrap: wrap;
+    flex-direction: row;      /* Les éléments restent sur une ligne */
+    flex-wrap: wrap;          /* Mais peuvent passer à la ligne si besoin */
   }
 
   .box {
-    flex: 1 1 45%;            /* كل box ياخد تقريباً نصف الشاشة */
+    flex: 1 1 45%;            /* Chaque box prend environ la moitié de la largeur */
   }
 }
 
 /* -----------------------------------------------------
-   الشاشة كبيرة (Desktop) ≥ 901px
+   Grand écran (Desktop) ≥ 901px
 ----------------------------------------------------- */
 @media screen and (min-width: 901px) {
   .container {
-    flex-direction: row;
+    flex-direction: row;      /* Les éléments sur une seule ligne */
   }
 
   .box {
-    flex: 1 1 30%;            /* كل box ياخد ثلث الشاشة */
+    flex: 1 1 30%;            /* Chaque box prend environ un tiers de la largeur */
   }
 }
 </style>
@@ -89,7 +90,7 @@ header, footer {
 
 <body>
 
-<header>Header</header>
+<header>En-tête</header>
 
 <div class="container">
   <div class="box">1</div>
@@ -100,7 +101,7 @@ header, footer {
   <div class="box">6</div>
 </div>
 
-<footer>Footer</footer>
+<footer>Pied de page</footer>
 
 </body>
 </html>

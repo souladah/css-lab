@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Carrousel CSS + JS</title>
+<style>
+  :root {
+    --w: 500px;
+    --h: 300px;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .carousel {
+    width: var(--w);
+    max-width: 96vw;
+    height: var(--h);
+    max-height: 60vh;
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+    border: 2px solid #333;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    touch-action: pan-y;
+  }
+
+  .carousel-track {
+    display: flex;
+    will-change: transform;
+    transition: transform 0.5s ease-in-out;
+    height: 100%;
+  }
+
+  /* Remove animation if user prefers reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-track {
+      transition: none;
+    }
+  }
+
+  .carousel-item {
+    min-width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  /* If you prefer <img> instead of background-image, they would be responsive here:
+  .carousel-item img { width:100%; height:100%; object-fit:cover; display:block; }
+  */
+
+  /* Navigation dots */
+  .carousel-nav {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 5;
+  }
+
+  .carousel-nav button {
+    width: 14px;
+    height: 14px;
+    background-color: rgba(255,255,255,0.6);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid #333;
+    transition: background-color 0.3s, transform 0.12s;
+    padding: 0;
+    appearance: none;
+  }
+
+  .carousel-nav button:focus {
+    outline: 3px solid rgba(0,123,255,0.25);
+    transform: scale(1.15);
+  }
+
+  .carousel-nav button.active {
+    background-color: rgba(255,255,255,1);
+  }
+
+  .carousel-nav button:hover {
+    background-color: rgba(255,255,255,1);
+  }
+
+  /* Optional: visually-hidden helper for accessibility */
+  .visually-hidden {
+    position: absolute !important;
+    height: 1px; width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Galerie d'images" tabindex="0">
+  <div class="carousel-track" id="carouselTrack" aria-live="polite">
+    <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Diapositive 1 de 4" style="background-image: url('https://picsum.photos/id/237/900/600');" aria-hidden="false"></div>
+    <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Diapositive 2 de 4" style="background-image: url('https://picsum.photos/id/238/900/600');" aria-hidden="true"></div>
+    <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Diapositive 3 de 4" style="background-image: url('https://picsum.photos/id/239/900/600');" aria-hidden="true"></div>
+    <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="Diapositive 4 de 4" style="background-image: url('https://picsum.photos/id/240/900/600');" aria-hidden="true"></div>
+  </div>
+
+  <!-- Navigation (dots) -->
+  <div class="carousel-nav" role="tablist" aria-label="Navigation des diapositives">
+    <button type="button" role="tab" aria-selected="true" aria-controls="carouselTrack" data-index="0" class="active" aria-label="Aller à la diapositive 1"></button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="carouselTrack" data-index="1" aria-label="Aller à la diapositive 2"></button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="carouselTrack" data-index="2" aria-label="Aller à la diapositive 3"></button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="carouselTrack" data-index="3" aria-label="Aller à la diapositive 4"></button>
+  </div>
+
+  <span class="visually-hidden" id="carouselStatus">Diapositive 1 sur 4</span>
+</div>
+
+<script>
+  (function () {
+    const carousel = document.getElementById('carousel');
+    const track = document.getElementById('carouselTrack');
+    const slides = Array.from(track.querySelectorAll('.carousel-item'));
+    const navButtons = Array.from(document.querySelectorAll('.carousel-nav button'));
+    const status = document.getElementById('carouselStatus');
+
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+    const intervalTime = 3000; // 3 secondes
+    let slideInterval = null;
+
+    // Detect prefers-reduced-motion
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Définit la diapositive active (transform + états ARIA)
+    function goToSlide(index) {
+      if (index < 0) index = totalSlides - 1;
+      if (index >= totalSlides) index = 0;
+
+      // Déplace le track
+      track.style.transform = 'translateX(' + (-index * 100) + '%)';
+
+      // Met à jour les boutons de navigation
+      navButtons.forEach((btn, i) => {
+        const selected = i === index;
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+      });
+
+      // Met à jour les attributs aria-hidden pour les slides
+      slides.forEach((s, i) => s.setAttribute('aria-hidden', i === index ? 'false' : 'true'));
+
+      // Met à jour le statut pour lecteurs d'écran
+      status.textContent = `Diapositive ${index + 1} sur ${totalSlides}`;
+
+      currentIndex = index;
+    }
+
+    // next slide
+    function nextSlide() {
+      goToSlide((currentIndex + 1) % totalSlides);
+    }
+
+    // start slideshow (sauf si prefers-reduced-motion)
+    function startSlideShow() {
+      stopSlideShow(); // évite plusieurs intervalles
+      if (!reduceMotion) {
+        slideInterval = setInterval(nextSlide, intervalTime);
+      }
+    }
+
+    function stopSlideShow() {
+      if (slideInterval !== null) {
+        clearInterval(slideInterval);
+        slideInterval = null;
+      }
+    }
+
+    // navigation manuelle via boutons
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.index, 10);
+        goToSlide(idx);
+        stopSlideShow();
+        startSlideShow();
+      });
+    });
+
+    // Pause on hover/focus, resume on leave/blur
+    carousel.addEventListener('mouseenter', stopSlideShow);
+    carousel.addEventListener('mouseleave', startSlideShow);
+    carousel.addEventListener('focusin', stopSlideShow);
+    carousel.addEventListener('focusout', startSlideShow);
+
+    // Keyboard navigation (left/right)
+    carousel.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stopSlideShow();
+        goToSlide(currentIndex - 1);
+        startSlideShow();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stopSlideShow();
+        goToSlide(currentIndex + 1);
+        startSlideShow();
+      }
+    });
+
+    // Pause when page hidden to save CPU/batterie
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopSlideShow();
+      else startSlideShow();
+    });
+
+    // Initialize
+    goToSlide(0);
+    startSlideShow();
+
+    // Optional: support swipe for touch devices (simple implementation)
+    let startX = 0;
+    let isTouching = false;
+    track.addEventListener('touchstart', (e) => {
+      stopSlideShow();
+      isTouching = true;
+      startX = e.changedTouches[0].clientX;
+    }, {passive: true});
+
+    track.addEventListener('touchend', (e) => {
+      if (!isTouching) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) {
+        if (dx > 0) goToSlide(currentIndex - 1);
+        else goToSlide(currentIndex + 1);
+      }
+      isTouching = false;
+      startSlideShow();
+    }, {passive: true});
+
+    // Resize observer not strictly necessary here, but you could watch for slide count changes:
+    // new MutationObserver(...) to react to dynamic slides if needed.
+  })();
+</script>
+
+</body>
+</html>
