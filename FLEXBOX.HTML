@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexbox expliqué</title>
+
+<style>
+
+/* ===================== CONTAINER FLEX ===================== */
+body{
+    margin: 0;                 /* Supprime la marge par défaut du body */
+
+    display: flex;             /* Active Flexbox (body devient un conteneur flex) */
+
+    min-height: 800px;         /* Hauteur minimale du container
+                                 → crée de l’espace pour justify-content */
+
+    flex-direction: column;   /* Axe principal = vertical (Y)
+                                 row    → horizontal (X) [par défaut]
+                                 column → vertical (Y)
+                                 row-reverse / column-reverse → sens inversé */
+
+    /* flex-wrap: wrap; */     /* Permet le retour à la ligne
+                                 ⚠️ Nécessaire pour align-content */
+
+    justify-content: space-between;
+    /* Aligne les éléments sur l’AXE PRINCIPAL
+       - row    → X (horizontal)
+       - column → Y (vertical)
+       space-between → premier en haut, dernier en bas */
+
+    align-items: center;
+    /* Aligne les ITEMS sur l’AXE SECONDAIRE
+       - row    → Y
+       - column → X
+       center → centre horizontalement */
+
+    align-content: center;
+    /* ⚠️ IMPORTANT :
+       - align-content aligne les LIGNES (pas les items)
+       - Ne fonctionne QUE si :
+         1️⃣ flex-wrap: wrap;
+         2️⃣ plusieurs lignes existent
+       ❌ Ici, sans wrap → aucun effet */
+
+    gap: 5px;                 /* Espace ENTRE les items (remplace margin) */
+
+    background-color: limegreen;
+}
+
+/* ===================== ITEMS ===================== */
+div{
+    width: 100px;
+    height: 100px;
+}
+
+/* Item 1 */
+.item1{
+    background-color: lightcoral;
+
+    align-self: flex-start;
+    /* align-self surcharge align-items
+       → cet item seul s’aligne au début de l’axe secondaire */
+}
+
+/* Item 2 */
+.item2{
+    background-color: maroon;
+
+    order: 5;
+    /* Change l’ordre d’affichage
+       Plus le nombre est grand, plus l’item va à la fin */
+}
+
+/* Item 3 */
+.item3{
+    background-color: navajowhite;
+
+    flex-grow: 2;
+    /* Prend 2 fois plus d’espace libre
+       ⚠️ Effet visible surtout en flex-direction: row */
+}
+
+/* Item 4 */
+.item4{
+    background-color: indigo;
+}
+
+/* Item 5 */
+.item5{
+    background-color: gray; flex-shrink: 2; /* Quand l’espace est insuffisant, l’élément ayant la plus grande valeur de flex-shrink rétrécit le plus. */
+}
+
+</style>
+</head>
+
+<body>
+    <div class="item1">it1</div>
+    <div class="item2">it2</div>
+    <div class="item3">it3</div>
+    <div class="item4">it4</div>
+    <div class="item5">it5</div>
+</body>
+</html>

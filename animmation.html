@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transform & Transition – Tous les cas</title>
+<style>
+body {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  min-height: 100vh;
+  align-items: center;
+  background-color: #1a1a1a;
+  font-family: Arial, sans-serif;
+}
+
+/* ---------------- Box commune ---------------- */
+.box {
+  width: 100px;
+  height: 100px;
+  background-color: #c084fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+
+  /* transition commun */
+  transition: all 2s ease; /* tous les changements (transform, background, etc) prennent 2s */
+}
+
+/* =====================================================
+   Hover → tous les transforms possibles
+===================================================== */
+
+/* 1️⃣ Translation sur X */
+.box.translateX:hover {
+  transform: translateX(100px);
+}
+
+/* 2️⃣ Rotation 2D */
+.box.rotate:hover {
+  transform: rotate(360deg);
+}
+
+/* 3️⃣ Rotation 3D X */
+.box.rotateX:hover {
+  transform: rotateX(360deg);
+}
+
+/* 4️⃣ Rotation 3D Y */
+.box.rotateY:hover {
+  transform: rotateY(360deg);
+}
+
+/* 5️⃣ Scale X */
+.box.scaleX:hover {
+  transform: scaleX(1.5);
+}
+
+/* 6️⃣ Scale général */
+.box.scale:hover {
+  transform: scale(1.3);
+}
+
+/* 7️⃣ Scale Y */
+.box.scaleY:hover {
+  transform: scaleY(1.8);
+}
+
+/* 8️⃣ Skew X */
+.box.skewX:hover {
+  transform: skewX(20deg);
+}
+
+/* 9️⃣ Skew Y */
+.box.skewY:hover {
+  transform: skewY(20deg);
+}
+
+/* 🔟 Skew général */
+.box.skew:hover {
+  transform: skew(15deg, 10deg);
+}
+
+/* 1️⃣1️⃣ Translate + Scale + Rotate + Skew ensemble */
+.box.complex:hover {
+  transform: translate(30px, 20px) scale(1.4) rotate(45deg) skew(10deg, 5deg);
+}
+
+/* 1️⃣2️⃣ Ajouter couleur + box-shadow avec transition */
+.box.effect:hover {
+  transform: translateY(-20px) scale(1.2);
+  background-color: #facc15;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* =====================================================
+   Exemple Keyframes
+===================================================== */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}
+
+.box.animate {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+</style>
+</head>
+<body>
+
+<div class="box translateX">X</div>
+<div class="box rotate">2D</div>
+<div class="box rotateX">X3D</div>
+<div class="box rotateY">Y3D</div>
+<div class="box scaleX">SX</div>
+<div class="box scale">S</div>
+<div class="box scaleY">SY</div>
+<div class="box skewX">SkX</div>
+<div class="box skewY">SkY</div>
+<div class="box skew">Sk</div>
+<div class="box complex">All</div>
+<div class="box effect">Effect</div>
+<div class="box animate">Bounce</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        a {
+            text-decoration: none;
+                        position: relative;       /* IMPORTANT */
+
+        }
+        a::before {
+            content :'';
+            position: absolute;
+            right: 0px;
+            bottom: 0px;
+            font-size: 2px;
+            width: 0%;
+            transition: width 0.3s ease;
+            height: 2px;              /* hauteur de la ligne */
+            background-color: red;    /* couleur de la ligne */
+
+
+        }
+        a:hover::before{
+            width: 20%;
+        }
+    </style>
+</head>
+<body>
+    <a href="">hello</a>
+    
+</body>
+</html>
